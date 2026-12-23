@@ -6,6 +6,7 @@ class State(Enum):
     THINKING = "Mysli"
     HUNGRY = "Glodny"
     EATING = "Je"
+    DEAD = "Zmarl"
 
 
 class Fork:
@@ -49,3 +50,8 @@ class Philosopher (threading.Thread):
         if self.hungry_since is None:
             return self.total_wait_time
         return self.total_wait_time + (time.perf_counter() - self.hungry_since)
+
+    def average_waiting_time(self):
+        return self.total_wait_time/self.meals if self.meals else 0.0
+    
+    

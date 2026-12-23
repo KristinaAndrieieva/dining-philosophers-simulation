@@ -36,6 +36,7 @@ def run_simulation (strategy,n_philosopher=5, duration=3.0):
             f"ostatni stan = {p.state.value}"
         )
     print(f"Lacznie posilkow: {total_meals}")
+    
 
 if __name__ == "__main__":
     run_simulation(NaiveStrategy(),duration=3.0) 

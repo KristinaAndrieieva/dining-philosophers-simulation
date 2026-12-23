@@ -15,7 +15,7 @@ class NaiveStrategy :
     def runCycle (self, philosopher: Philosopher, stop_event):
 
         philosopher.state = State.THINKING
-        time.sleep(0.1)
+        time.sleep(random.uniform(0.05, 0.5)) 
 
         philosopher.state = State.HUNGRY
         philosopher.hungry_since = time.perf_counter()
@@ -28,7 +28,7 @@ class NaiveStrategy :
         philosopher.hungry_since = None              
 
         philosopher.state = State.EATING
-        time.sleep(0.2)
+        time.sleep(random.uniform(0.1, 0.3)) 
         philosopher.meals += 1
 
         philosopher.right_fork.release()
