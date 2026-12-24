@@ -21,7 +21,7 @@ class NaiveStrategy :
         philosopher.hungry_since = time.perf_counter()
 
         philosopher.right_fork.acquire(philosopher.pid)
-        time.sleep(0.1)
+        time.sleep(0.6)
         philosopher.left_fork.acquire(philosopher.pid)
 
         philosopher.total_wait_time += time.perf_counter() - philosopher.hungry_since
